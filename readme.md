@@ -12,7 +12,7 @@ A Python pipeline that reduces TESS photometry of the ultra-short-period (USP) e
 
 ## 🔭 Target Overview
 
-**TOI-5603.01** is a USP sub-Saturn/Neptunian candidate orbiting an F-type star. Its orbital period is $13.77\text{ hours}$ ($P = 0.57362\text{ days}$). The planet orbits at $0.0153\text{ AU}$ and receives extreme irradiation and tidal forcing, which makes it a useful target for studies of atmospheric evolution and tidal decay.
+**TOI-5603.01** is a USP sub-Saturn/Neptunian candidate orbiting an F-type star. Its orbital period is $13.77\text{ hours}$ ($P = 0.57362\text{ days}$). The planet orbits at $0.0153\text{ AU}$ ($a/R_* \approx 1.55$) and receives extreme irradiation and tidal forcing, making it a compelling target for studies of atmospheric evolution and tidal orbital decay.
 
 ### Stellar & Planetary Parameters Summary
 
@@ -25,16 +25,16 @@ A Python pipeline that reduces TESS photometry of the ultra-short-period (USP) e
 | **Stellar Mass (Derived)** | $M_*$ | $\approx 1.45$ | $M_\odot$ | F-type Main-Sequence / Subgiant |
 | **Orbital Period** | $P$ | $0.5736183$ | $\text{days}$ | Multi-Sector Phase Folding |
 | **Transit Epoch** | $T_0$ | $2459635.46355$ | $\text{BJD}$ | TESS Science Processing (SPOC/QLP) |
-| **Transit Depth** | $\delta$ | $\sim 0.067 - 0.114$ | $\%$ | Lightkurve Flattening / Binning |
-| **Planetary Radius** | $R_p$ | $\approx 5.99$ | $R_\oplus$ | $\approx 0.534\ R_{\text{Jup}}$ |
-| **Theoretical Mass** | $M_p$ | $\approx 28.6$ | $M_\oplus$ | Chen & Kipping (2017) Scaling |
+| **Transit Depth** | $\delta$ | $\sim 0.067 - 0.114$ | $\%$ | Catalog Baseline vs. Lightkurve Detrending |
+| **Planetary Radius** | $R_p$ | $\approx 5.99$ (up to $7.81$) | $R_\oplus$ | $\approx 0.534\ R_{\text{Jup}}$ from $\delta = 0.067\%$ |
+| **Theoretical Mass** | $M_p$ | $\approx 28.6$ | $M_\oplus$ | Chen & Kipping (2017) Scaling ($R_p = 5.99\ R_\oplus$) |
 | **Semi-Major Axis** | $a$ | $0.01529$ | $\text{AU}$ | Kepler's Third Law ($\approx 2.29 \times 10^6\text{ km}$) |
-| **RV Semi-Amplitude** | $K$ | $\approx 2.40$ | $\text{m/s}$ | Circular Orbit Prediction |
-| **Equilibrium Temp (A=0)**| $T_{\text{eq}}$ | $\approx 3810$ | $\text{K}$ | Full Heat Redistribution |
+| **RV Semi-Amplitude** | $K$ | $\approx 17.2$ | $\text{m/s}$ | Circular Orbit Prediction ($\sin i \approx 1$) |
+| **Equilibrium Temp ($A_B=0$)**| $T_{\text{eq}}$ | $\approx 3810$ | $\text{K}$ | Full Heat Redistribution |
 
 ---
 
-## 🧪 Photometric Vetting & Diagnostic Tests
+##  Photometric Vetting & Diagnostic Tests
 
 Four tests check the candidate against astrophysical false positives: grazing eclipsing binaries, blended eclipsing binaries, and background stellar contaminants.
 
@@ -43,20 +43,22 @@ The pipeline pulls multi-sector full-frame and target-pixel data from MAST, remo
 
 ### 2. Odd-Even Transit Depth Test
 The script groups transits by integer cycle index $N$ and measures the depth of each group:
-* **Even Transits ($N = 0, 2, 4, \dots$):** Depth $\delta_{\text{even}} \approx 0.114\%$
-* **Odd Transits ($N = 1, 3, 5, \dots$):** Depth $\delta_{\text{odd}} \approx 0.113\%$
-* **Depth Difference:** $\Delta\delta \approx 0.001\%$ ($10\text{ ppm}$)
+- **Even Transits ($N = 0, 2, 4, \dots$):** Depth $\delta_{\text{even}} \approx 0.114\%$
+- **Odd Transits ($N = 1, 3, 5, \dots$):** Depth $\delta_{\text{odd}} \approx 0.113\%$
+- **Depth Difference:** $\Delta\delta \approx 0.001\%$ ($10\text{ ppm}$)
 
 The depths match, as expected from a single occulting body. A binary with unequal stars would alternate deep primary and shallow secondary eclipses.
 
+> **Note on Depth Variance:** The detrended depth measured here ($\sim 0.114\%$) is deeper than the baseline catalog depth ($\sim 0.067\%$), which reflects sensitivity to the flattening window length, binning, and aperture crowding corrections. Formal transit modeling is planned to constrain $R_p/R_*$ with uncertainties.
+
 ### 3. Secondary Eclipse Search (Phase 0.5)
 Tidal circularization drives the eccentricity of a USP orbit toward zero ($e \approx 0$), so a secondary eclipse falls at phase $0.5$. Phase-folding the light curve with an offset of $\Delta \phi = 0.5$ shows:
-* A flat normalized flux baseline at phase $0.5$.
-* No thermal or optical dip, which rules out a self-luminous low-mass stellar companion such as an M dwarf.
+- A flat normalized flux baseline at phase $0.5$.
+- No thermal or optical dip, which rules out a self-luminous low-mass stellar companion such as an M dwarf.
 
 ### 4. Centroid Offset & Ground-Based Follow-up (TFOP / MuSCAT2)
-* **TIC Contamination Ratio:** $0.001157$ ($< 0.12\%$), so the photometric aperture is uncrowded.
-* **Multi-Band Photometry:** MuSCAT2 on the 1.52 m Telescopio Carlos Sánchez observed the target in $g, r, i, z_s$. The signal stays on the target aperture, which rules out nearby eclipsing binaries (NEBs).
+- **TIC Contamination Ratio:** $0.001157$ ($< 0.12\%$), so the photometric aperture is uncrowded.
+- **Multi-Band Photometry:** MuSCAT2 on the 1.52 m Telescopio Carlos Sánchez observed the target in $g, r, i, z_s$. The signal stays on the target aperture, which rules out nearby eclipsing binaries (NEBs).
 
 ---
 
@@ -64,18 +66,18 @@ Tidal circularization drives the eccentricity of a USP orbit toward zero ($e \ap
 
 ```text
 TOI-5603-Exoplanet-Analysis/
-├── odd_even_test.py               # Odd-Even transit depth comparison script
-├── secondary_eclipse_test.py      # Phase 0.5 secondary occultation diagnostics
+├── odd_even_test.py                # Odd-Even transit depth comparison script
+├── secondary_eclipse_test.py       # Phase 0.5 secondary occultation diagnostics
 ├── kalkulator_parameter_toi5603.py # Physical parameter & RV amplitude calculator
-├── parameter_fisis_toi5603.csv    # Exported tabulated astrophysical properties
-├── catatan_parameter_toi5603.md   # Detailed characterization report
-├── .gitignore                     # Git tracking exclusions
-└── README.md                      # Project documentation and summary
+├── parameter_fisis_toi5603.csv     # Exported tabulated astrophysical properties
+├── catatan_parameter_toi5603.md    # Detailed characterization report
+├── .gitignore                      # Git tracking exclusions
+└── README.md                       # Project documentation and summary
 ```
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 
@@ -102,61 +104,46 @@ pip install lightkurve astropy matplotlib numpy
 
 ---
 
-## 📊 Formulas
+##  Formulas
 
-### Transit Depth & Radius Ratio
-The transit depth gives the planetary radius from the occulted stellar area:
+### Transit Depth & Planetary Radius ($R_p$)
+Neglecting limb darkening, the transit depth gives the planet-to-star radius ratio from the occulted stellar area:
+
 $$\frac{R_p}{R_*} = \sqrt{\delta}$$
 
-### Planetary Radius ($R_p$)
-The transit depth gives the planetary radius from the occulted stellar area:
+### Semi-Major Axis ($a$)
+From Kepler's Third Law with $M_p \ll M_*$:
 
-$$
-\frac{R_p}{R_*} = \sqrt{\delta}
-$$
-
-### Semi-Major Axis (Kepler's Third Law)
-With $M_p \ll M_*$:
-
-$$
-a = \left( \frac{G M_* P^2}{4\pi^2} \right)^{1/3} \approx \left[ M_* (M_\odot) \times \left(\frac{P}{365.25\text{ d}}\right)^2 \right]^{1/3} \text{AU}
-$$
+$$a = \left( \frac{G M_* P^2}{4\pi^2} \right)^{1/3} \approx \left[ M_* (M_\odot) \times \left(\frac{P}{365.25\text{ d}}\right)^2 \right]^{1/3} \text{AU}$$
 
 ### Radial Velocity Semi-Amplitude ($K$)
-For a circular orbit ($e = 0$) and edge-on transit ($\sin i \approx 1$):
+For a circular orbit ($e = 0$), the stellar reflex semi-amplitude with orbital period $P$ expressed in **days** is:
 
-$$
-K \approx 28.4 \times \left( \frac{P}{1\text{ d}} \right)^{-1/3} \left( \frac{M_p}{M_{\text{Jup}}} \right) \left( \frac{M_*}{M_\odot} \right)^{-2/3} \text{m/s}
-$$
+$$K \approx 203.2\text{ m/s} \times \left( \frac{P}{1\text{ d}} \right)^{-1/3} \left( \frac{M_p \sin i}{M_{\text{Jup}}} \right) \left( \frac{M_*}{M_\odot} \right)^{-2/3}$$
 
 ### Equilibrium Temperature ($T_{\text{eq}}$)
 Assuming zero Bond albedo ($A_B = 0$) and uniform heat redistribution:
 
-$$
-T_{\text{eq}} = T_{\text{eff}} \sqrt{\frac{R_*}{2a}}
-$$
-
-### Radial Velocity Semi-Amplitude ($K$)
-The stellar reflex semi-amplitude sets the target for spectroscopic follow-up:
-$$K \approx 28.4\text{ m/s} \times \left( \frac{P}{1\text{ d}} \right)^{-1/3} \left( \frac{M_p \sin i}{M_{\text{Jup}}} \right) \left( \frac{M_*}{M_\odot} \right)^{-2/3}$$
+$$T_{\text{eq}} = T_{\text{eff}} \sqrt{\frac{R_*}{2a}}$$
 
 ---
 
-## 🔮 Roadmap
+##  Roadmap
 
 - [x] Multi-sector light curve extraction and detrending.
 - [x] Odd-even depth consistency test.
 - [x] Secondary eclipse check at phase 0.5.
 - [x] Analytic physical and orbital parameter derivation.
+- [ ] Transit light curve modeling (`batman` + `emcee`) to constrain $R_p/R_*$, impact parameter $b$, and limb darkening.
 - [ ] Statistical validation with the Bayesian framework `TRICERATOPS` ($FPP < 0.01$, $NFPP < 0.001$).
-- [ ] Transit Timing Variations (TTV) analysis to search for external perturbers.
+- [ ] Transit Timing Variations (TTV) and tidal orbital decay ($\dot{P}$) analysis.
 - [ ] Radial Velocity (RV) spectroscopic follow-up proposal.
 
 ---
 
-## 📚 References & Acknowledgments
+##  References & Acknowledgments
 
-* **TESS:** NASA's Transiting Exoplanet Survey Satellite mission.
-* **Lightkurve Collaboration:** Lightkurve: *Kepler and TESS Time Series Analysis in Python* (Lightkurve Collaboration, 2018).
-* **Mass-Radius Scaling:** Chen, J., & Kipping, D. (2017). *Probabilistic Forecasting of the Masses and Radii of Other Worlds*. The Astrophysical Journal, 834(1), 17.
-* **ExoFOP-TESS:** Data provided by the TESS Follow-up Observing Program Working Group.
+- **TESS:** NASA's Transiting Exoplanet Survey Satellite mission.
+- **Lightkurve Collaboration:** *Lightkurve: Kepler and TESS Time Series Analysis in Python* (Lightkurve Collaboration, 2018).
+- **Mass-Radius Scaling:** Chen, J., & Kipping, D. (2017). *Probabilistic Forecasting of the Masses and Radii of Other Worlds*. The Astrophysical Journal, 834(1), 17.
+- **ExoFOP-TESS:** Data provided by the TESS Follow-up Observing Program Working Group.

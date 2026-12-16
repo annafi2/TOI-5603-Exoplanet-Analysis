@@ -175,7 +175,7 @@ $$T_{\text{eq}} = T_{\text{eff}} (1 - A_B)^{1/4} \sqrt{\frac{R_*}{2a}}$$
 - [x] Odd–even depth test (`O/E = 1.004`, $< 3\sigma$).
 - [x] Dual-masked secondary eclipse search at phase $0.5$ ($3\sigma < 214.7\text{ ppm}$).
 - [x] Physical, orbital, RV, and fluid Roche limit characterization.
-- [ ] Transit light curve modeling (`batman` + `emcee`) with a stellar-density prior to constrain $R_p/R_*$, $b$, $a/R_*$, and limb darkening.
+- [ ] Transit light curve modeling (`batman` + `emcee`) with a stellar-density prior to constrain $R_p/R_\ast$, $a/R_\ast$ and limb darkening.
 - [ ] Statistical validation with the Bayesian framework `TRICERATOPS` ($FPP < 0.01$, $NFPP < 0.001$).
 - [ ] Transit Timing Variations (TTV) and tidal orbital decay ($\dot{P}$) analysis across the 2019–2024 baseline.
 - [ ] Radial Velocity (RV) spectroscopic follow-up proposal.

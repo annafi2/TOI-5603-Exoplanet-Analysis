@@ -65,6 +65,24 @@ Dual-masked detrending protects both phase $0.0$ and phase $0.5$ from the filter
 - **$3\sigma$ Upper Limit:** **$< 214.7\text{ ppm}$** ($< 0.0215\%$)
  
 The limit excludes a luminous low-mass stellar companion such as an M dwarf. It corresponds to $T_{\text{day}} < 4694\text{ K}$ in the TESS band ($\sim 786\text{ nm}$, pure thermal emission) or $A_g < 0.71$ (pure reflection). Full heat redistribution at $T_{\text{eq}} = 3817\text{ K}$ predicts $\sim 87\text{ ppm}$, so the limit sits 2.5 times above the expected planetary signal and does not constrain the planet's atmosphere.
+
+## 4. Transit Light Curve Modeling (`batman` + `emcee`)
+
+We fit the QLP light curves at ~200 s, 600 s, and 1800 s cadence together in `batman`, supersampling each cadence to match its exposure time. `emcee` MCMC sampled the posterior with a stellar-density prior ($\rho_\ast = 0.214 \pm 0.039\text{ g cm}^{-3}$) and Claret (2017) TESS-band quadratic limb-darkening priors ($u_1 = 0.25 \pm 0.05$, $u_2 = 0.30 \pm 0.05$).
+
+| Parameter | Symbol | Posterior Median ($\pm 1\sigma$) | Note |
+| :--- | :---: | :---: | :--- |
+| **Radius Ratio** | $R_p/R_\ast$ | $0.0323^{+0.0560}_{-0.0040}$ | Long upper tail from grazing geometry |
+| **Impact Parameter** | $b$ | $0.9742^{+0.0788}_{-0.0195}$ | Grazing geometry |
+| **Scaled Semi-Major Axis** | $a/R_\ast$ | $1.4768^{+0.1276}_{-0.1073}$ | Set by the $\rho_\ast$ prior |
+| **Limb Darkening 1** | $u_1$ | $0.2534^{+0.0502}_{-0.0499}$ | Quadratic (TESS band) |
+| **Limb Darkening 2** | $u_2$ | $0.3041^{+0.0479}_{-0.0494}$ | Quadratic (TESS band) |
+| **Derived Radius** | $R_p$ | $7.48^{+12.96}_{-0.93}\ R_\oplus$ | From $R_\ast = 2.12\ R_\odot$ |
+
+**Key Finding:** The posterior favors a grazing transit ($b \approx 0.97$). At this impact parameter, $b$ and $R_p/R_\ast$ trade off against each other, which stretches the radius posterior upward until the $+1\sigma$ bound reaches about $20\ R_\oplus$. `TRICERATOPS` validation needs to test whether a grazing eclipsing binary produces this signal.
+
+![BATMAN MCMC Transit Fit](plots/transit_mcmc_fit.png)
+![MCMC Posterior Corner Plot](plots/transit_corner_plot_clean.png)
  
 ![Secondary Eclipse Check](plots/secondary_eclipse_test.png)
  

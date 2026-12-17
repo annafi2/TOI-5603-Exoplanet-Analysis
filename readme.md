@@ -85,6 +85,41 @@ We fit the QLP light curves at ~200 s, 600 s, and 1800 s cadence together in `ba
 ![MCMC Posterior Corner Plot](plots/transit_corner_plot_clean.png)
  
 ![Secondary Eclipse Check](plots/secondary_eclipse_test.png)
+
+## Statistical Validation (`TRICERATOPS`)
+
+I ran five Monte Carlo iterations in `TRICERATOPS` using the Sector 75 9-pixel aperture, 80 binned transit points (median uncertainty 140.6 ppm), and a 1140 ppm transit depth, with surrounding Gaia stars mapped out to 200 arcsec.
+
+- **FPP:** $0.6008 \pm 0.0273$
+- **NFPP:** $0.0000 \pm 0.0000$
+
+TIC 224293782 supplies 99.91% of the light inside the aperture, and all 30 nearby cataloged stars return zero predicted transit depth. Nearby eclipsing binaries are out. What pushes the FPP to 60.1% sits inside the target star's own PSF:
+
+| Scenario | Meaning | Impact Parameter ($b$) | Derived $R_p$ ($R_\oplus$) | Probability (Run 5) |
+| :--- | :--- | :---: | :---: | :---: |
+| `TP` | Planet around primary star | 0.839 | 11.55 | 33.2% |
+| `STP` | Planet around unresolved bound companion | 0.510 | 18.23 | 21.7% |
+| `SEBx2P` | Eclipsing binary on bound companion ($2P$) | 1.436 | N/A | 19.7% |
+| `SEB` | Eclipsing binary on bound companion ($1P$) | 0.504 | N/A | 12.5% |
+| `PTP` | Planet around primary (with bound companion) | 0.767 | 10.13 | 8.0% |
+| `EBx2P` | Direct eclipsing binary on primary ($2P$) | 1.651 | N/A | 2.4% |
+
+Direct eclipsing binary fits at $1P$ (`EB` and `DEB`) flatline at normalized flux 1.0000, so a straightforward primary-star binary doesn't match this light curve. A true planet on the primary remains the single highest-probability outcome (`TP` + `PTP` = 41.2%), yet unresolved bound-companion scenarios (`STP`, `SEB`, `SEBx2P`) absorb 54.0% of the posterior.
+
+![TRICERATOPS Aperture and Gaia Field](plots/triceratops_field.png)
+![TRICERATOPS Scenario Fits](plots/triceratops_fits.png)
+
+## Optical Field Check (DSS2 Red)
+
+To inspect the neighborhood at higher angular resolution than TESS's 21 arcsec pixels, I pulled a 4' x 4' DSS2 Red cutout centered on TIC 224293782 (RA 12h 16m 42s, Dec +57° 38.5'). The host star sits isolated in the frame without bright optical contaminants crowding the aperture, matching the zero NFPP result.
+
+![DSS2 Red Optical Field](plots/toi5603_optical_bw.png)
+
+## Physical Interpretation
+
+TESS photometry leaves TOI-5603.01 split right down the middle. Because the MCMC posterior pins the transit near the stellar limb ($b = 0.9742^{+0.0788}_{-0.0195}$, $a/R_\ast = 1.4768^{+0.1276}_{-0.1073}$), the radius ratio carries a long upper tail: the median sits at $7.48\ R_\oplus$, while the $+1\sigma$ bound stretches past $20\ R_\oplus$.
+
+Two physical pictures survive the data. Either TIC 224293782 hosts an extreme ultra-short-period giant planet skimming its limb every 13.77 hours, or a faint, unresolved bound companion undergoes a deeper eclipse that the bright F-type primary dilutes down to 0.11%. Photometry alone can't break that tie; high-resolution speckle or AO imaging (to supply a contrast curve) and radial velocity measurements will settle it.
  
 ### 4. Contamination & Ground-Based Follow-up
 - **TIC Contamination Ratio:** $0.001157$ ($< 0.12\%$) from TIC v8.2, which indicates an uncrowded aperture.

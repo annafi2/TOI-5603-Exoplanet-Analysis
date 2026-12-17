@@ -44,7 +44,7 @@ The derived values from $R_p$ through $K$ use the measured core depth. The catal
  
 ## Photometric Vetting & Diagnostic Tests
  
-The pipeline flattens each of the six QLP sectors separately with a cadence-adaptive Savitzky-Golay filter (physical window $\approx 0.50\text{ d}$) and masks $\pm 0.07\text{ d}$ around each transit center, so the filter leaves the transit intact. Cadences are 1800 s (Sectors 15, 21, 22), 600 s (Sectors 41, 48), and 200 s (Sector 75). Depths and uncertainties come from MAD-based robust medians.
+The pipeline flattens each of the six QLP sectors on its own with a cadence-adaptive Savitzky-Golay filter (physical window $\approx 0.50\text{ d}$) and masks $\pm 0.07\text{ d}$ around each transit center, so the filter leaves the transit intact. Cadences are 1800 s (Sectors 15, 21, 22), 600 s (Sectors 41, 48), and 200 s (Sector 75). Depths and uncertainties come from MAD-based robust medians.
  
 ### 1. Multi-Sector Phase Folding & Transit Profile
 Folding the six sectors at $P = 0.5736183\text{ d}$ gives a core depth of **$727.0 \pm 70.7\text{ ppm}$ ($\text{SNR} = 10.3\sigma$)**, so $R_p / R_* = 0.0270 \pm 0.0013$. The folded transit lasts $\sim 1.3\text{ hr}$, against a maximum of $3.18\text{ hr}$ for $b = 0$. A high impact parameter ($b \sim 0.95$) explains the gap, and so does a denser star than the catalog assumes (see [Known Limitations](#known-limitations)).
@@ -68,7 +68,7 @@ The limit excludes a luminous low-mass stellar companion such as an M dwarf. It 
 
 ## 4. Transit Light Curve Modeling (`batman` + `emcee`)
 
-We fit the QLP light curves at ~200 s, 600 s, and 1800 s cadence together in `batman`, supersampling each cadence to match its exposure time. `emcee` MCMC sampled the posterior with a stellar-density prior ($\rho_\ast = 0.214 \pm 0.039\text{ g cm}^{-3}$) and Claret (2017) TESS-band quadratic limb-darkening priors ($u_1 = 0.25 \pm 0.05$, $u_2 = 0.30 \pm 0.05$).
+I fit the QLP light curves at ~200 s, 600 s, and 1800 s cadence together in `batman`, supersampling each cadence to match its exposure time. `emcee` MCMC sampled the posterior with a stellar-density prior ($\rho_\ast = 0.214 \pm 0.039\text{ g cm}^{-3}$) and Claret (2017) TESS-band quadratic limb-darkening priors ($u_1 = 0.25 \pm 0.05$, $u_2 = 0.30 \pm 0.05$).
 
 | Parameter | Symbol | Posterior Median ($\pm 1\sigma$) | Note |
 | :--- | :---: | :---: | :--- |
@@ -79,7 +79,7 @@ We fit the QLP light curves at ~200 s, 600 s, and 1800 s cadence together in `ba
 | **Limb Darkening 2** | $u_2$ | $0.3041^{+0.0479}_{-0.0494}$ | Quadratic (TESS band) |
 | **Derived Radius** | $R_p$ | $7.48^{+12.96}_{-0.93}\ R_\oplus$ | From $R_\ast = 2.12\ R_\odot$ |
 
-**Key Finding:** The posterior favors a grazing transit ($b \approx 0.97$). At this impact parameter, $b$ and $R_p/R_\ast$ trade off against each other, which stretches the radius posterior upward until the $+1\sigma$ bound reaches about $20\ R_\oplus$. `TRICERATOPS` validation needs to test whether a grazing eclipsing binary produces this signal.
+**Key Finding:** The posterior favors a grazing transit ($b \approx 0.97$). At this impact parameter, $b$ and $R_p/R_\ast$ trade off against each other, so the radius posterior has a long upper tail and its $+1\sigma$ bound reaches about $20\ R_\oplus$. `TRICERATOPS` validation needs to test whether a grazing eclipsing binary produces this signal.
 
 ![BATMAN MCMC Transit Fit](plots/transit_mcmc_fit.png)
 ![MCMC Posterior Corner Plot](plots/transit_corner_plot_clean.png)
@@ -93,7 +93,7 @@ I ran five Monte Carlo iterations in `TRICERATOPS` using the Sector 75 9-pixel a
 - **FPP:** $0.6008 \pm 0.0273$
 - **NFPP:** $0.0000 \pm 0.0000$
 
-TIC 224293782 supplies 99.91% of the light inside the aperture, and all 30 nearby cataloged stars return zero predicted transit depth. Nearby eclipsing binaries are out. What pushes the FPP to 60.1% sits inside the target star's own PSF:
+TIC 224293782 supplies 99.91% of the light inside the aperture, and all 30 nearby cataloged stars return zero predicted transit depth, which rules out nearby eclipsing binaries. The 60.1% FPP comes from scenarios inside the target star's own PSF:
 
 | Scenario | Meaning | Impact Parameter ($b$) | Derived $R_p$ ($R_\oplus$) | Probability (Run 5) |
 | :--- | :--- | :---: | :---: | :---: |
@@ -104,22 +104,22 @@ TIC 224293782 supplies 99.91% of the light inside the aperture, and all 30 nearb
 | `PTP` | Planet around primary (with bound companion) | 0.767 | 10.13 | 8.0% |
 | `EBx2P` | Direct eclipsing binary on primary ($2P$) | 1.651 | N/A | 2.4% |
 
-Direct eclipsing binary fits at $1P$ (`EB` and `DEB`) flatline at normalized flux 1.0000, so a straightforward primary-star binary doesn't match this light curve. A true planet on the primary remains the single highest-probability outcome (`TP` + `PTP` = 41.2%), yet unresolved bound-companion scenarios (`STP`, `SEB`, `SEBx2P`) absorb 54.0% of the posterior.
+Direct eclipsing binary fits at $1P$ (`EB` and `DEB`) flatline at normalized flux 1.0000, so a primary-star binary does not match this light curve. A planet on the primary star carries the largest share (`TP` + `PTP` = 41.2%), but unresolved bound-companion scenarios (`STP`, `SEB`, `SEBx2P`) hold 54.0% of the posterior.
 
 ![TRICERATOPS Aperture and Gaia Field](plots/triceratops_field.png)
 ![TRICERATOPS Scenario Fits](plots/triceratops_fits.png)
 
 ## Optical Field Check (DSS2 Red)
 
-To inspect the neighborhood at higher angular resolution than TESS's 21 arcsec pixels, I pulled a 4' x 4' DSS2 Red cutout centered on TIC 224293782 (RA 12h 16m 42s, Dec +57° 38.5'). The host star sits isolated in the frame without bright optical contaminants crowding the aperture, matching the zero NFPP result.
+To inspect the neighborhood at higher angular resolution than TESS's 21 arcsec pixels, I pulled a 4' x 4' DSS2 Red cutout centered on TIC 224293782 (RA 12h 16m 42s, Dec +57° 38.5'). The frame shows an isolated host with no bright optical contaminant near the aperture, which agrees with the zero NFPP result.
 
 ![DSS2 Red Optical Field](plots/toi5603_optical_bw.png)
 
 ## Physical Interpretation
 
-TESS photometry leaves TOI-5603.01 split right down the middle. Because the MCMC posterior pins the transit near the stellar limb ($b = 0.9742^{+0.0788}_{-0.0195}$, $a/R_\ast = 1.4768^{+0.1276}_{-0.1073}$), the radius ratio carries a long upper tail: the median sits at $7.48\ R_\oplus$, while the $+1\sigma$ bound stretches past $20\ R_\oplus$.
+TESS photometry cannot separate a planet from a blended eclipsing binary for TOI-5603.01. In the MCMC fit, $b = 0.9742^{+0.0788}_{-0.0195}$ and $a/R_\ast = 1.4768^{+0.1276}_{-0.1073}$ place the transit near the stellar limb and give the radius ratio a long upper tail: the median is $7.48\ R_\oplus$, and the $+1\sigma$ bound passes $20\ R_\oplus$.
 
-Two physical pictures survive the data. Either TIC 224293782 hosts an extreme ultra-short-period giant planet skimming its limb every 13.77 hours, or a faint, unresolved bound companion undergoes a deeper eclipse that the bright F-type primary dilutes down to 0.11%. Photometry alone can't break that tie; high-resolution speckle or AO imaging (to supply a contrast curve) and radial velocity measurements will settle it.
+Two explanations fit the data. TIC 224293782 hosts either an extreme ultra-short-period giant planet that grazes the stellar limb every 13.77 hours, or a faint, unresolved bound companion whose deeper eclipse the bright F-type primary dilutes to 0.11%. Photometry cannot choose between them. High-resolution speckle or AO imaging (for a contrast curve) and radial velocity measurements can.
  
 ### 4. Contamination & Ground-Based Follow-up
 - **TIC Contamination Ratio:** $0.001157$ ($< 0.12\%$) from TIC v8.2, which indicates an uncrowded aperture.
@@ -133,7 +133,7 @@ This repository does not reproduce the follow-up photometry and does not include
  
 1. **The candidate sits inside the fluid Roche limit.** With catalog parameters, $a/a_{\text{Roche}} = 0.956$ ($0.973$ with the catalog depth). The planet needs a bulk density above $0.84\text{ g/cm}^3$, and the Chen & Kipping relation gives $0.73\text{ g/cm}^3$. Two routes remove the tension: a denser planet than the relation predicts, or a stellar radius at or below $\approx 1.9\ R_\odot$ ($1.8\sigma$ under the TIC value). A smaller star lowers $R_p$, which lowers $a_{\text{Roche}}$ and raises $a/R_*$.
  
-2. **The short duration and the radius estimate share a cause.** The folded transit lasts 41% of $T_{14,\max}$. A high impact parameter and a denser star both shorten the transit, and the two stay degenerate without a stellar-density prior. At $b \sim 0.95$ the planet crosses the dim stellar limb, so limb darkening makes $\delta$ smaller than $(R_p/R_*)^2$ and $\sqrt{\delta}$ probably underestimates $R_p$. At fixed $R_*$, a larger $R_p$ lowers $a/a_{\text{Roche}}$ further.
+2. **The short duration and the radius estimate share a cause.** The folded transit lasts 41% of $T_{14,\max}$. A high impact parameter and a denser star both shorten the transit, and the two stay degenerate without a stellar-density prior. At $b \sim 0.95$ the planet crosses the dim stellar limb, so limb darkening makes $\delta$ smaller than $(R_p/R_*)^2$ and $\sqrt{\delta}$ may underestimate $R_p$. At fixed $R_*$, a larger $R_p$ lowers $a/a_{\text{Roche}}$ further.
  
 Transit modeling with a stellar-density prior (see [Roadmap](#roadmap)) tests both points.
  
@@ -211,7 +211,7 @@ Tidal stability of a fluid body around its host star requires $a \geq a_{\text{R
 $$a_{\text{Roche}} = 2.44\, R_p \left(\frac{M_*}{M_p}\right)^{1/3}, \qquad \rho_{\min} = \frac{3\pi (2.44)^3}{G P^2}$$
  
 ### Radial Velocity Semi-Amplitude ($K$)
-For a circular orbit ($e = 0$), with $P$ in days in the approximation (use $28.43\text{ m/s}$ if $P$ is in years):
+For a circular orbit ($e = 0$). The approximation takes $P$ in days (use $28.43\text{ m/s}$ if $P$ is in years):
  
 $$K = \left(\frac{2\pi G}{P}\right)^{1/3} \frac{M_p \sin i}{(M_* + M_p)^{2/3}} \approx 203.1\text{ m/s} \times \left( \frac{P}{1\text{ d}} \right)^{-1/3} \left( \frac{M_p \sin i}{M_{\text{Jup}}} \right) \left( \frac{M_*}{M_\odot} \right)^{-2/3}$$
  
@@ -228,7 +228,7 @@ $$T_{\text{eq}} = T_{\text{eff}} (1 - A_B)^{1/4} \sqrt{\frac{R_*}{2a}}$$
 - [x] Odd–even depth test (`O/E = 1.004`, $< 3\sigma$).
 - [x] Dual-masked secondary eclipse search at phase $0.5$ ($3\sigma < 214.7\text{ ppm}$).
 - [x] Physical, orbital, RV, and fluid Roche limit characterization.
-- [ ] Transit light curve modeling (`batman` + `emcee`) with a stellar-density prior to constrain $R_p/R_\ast$, $a/R_\ast$ and limb darkening.
+- [x] Transit light curve modeling (`batman` + `emcee`) with a stellar-density prior to constrain $R_p/R_\ast$, $a/R_\ast$ and limb darkening.
 - [ ] Statistical validation with the Bayesian framework `TRICERATOPS` ($FPP < 0.01$, $NFPP < 0.001$).
 - [ ] Transit Timing Variations (TTV) and tidal orbital decay ($\dot{P}$) analysis across the 2019–2024 baseline.
 - [ ] Radial Velocity (RV) spectroscopic follow-up proposal.
@@ -242,4 +242,3 @@ $$T_{\text{eq}} = T_{\text{eff}} (1 - A_B)^{1/4} \sqrt{\frac{R_*}{2a}}$$
 - **Mass–Radius Scaling:** Chen, J., & Kipping, D. (2017). *Probabilistic Forecasting of the Masses and Radii of Other Worlds*. The Astrophysical Journal, 834(1), 17.
 - **Roche Stability:** Rappaport, S., et al. (2013). *The Roche Limit for Close-Orbiting Planets: Minimum Density, Composition Constraints, and Application to the 4.2 hr Planet KOI 1843.03*. The Astrophysical Journal Letters, 773(1), L15.
 - **ExoFOP-TESS:** Data provided by the TESS Follow-up Observing Program Working Group.
- 
